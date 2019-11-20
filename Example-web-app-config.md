@@ -28,10 +28,11 @@ module.exports = {
     if (config.plugins.has('named-chunks')) {
       config.plugin('named-chunks').tap(([defaultName]) => {
         return [(chunk) => {
-          const vocabModule = [...chunk._modules].find(m => /rdf-vocabularies\/ontologies$/.test(m.context))
+          const vocabModule = [...chunk._modules]
+            .find(m => /rdf-vocabularies\/ontologies$/.test(m.context))
 
-          if (vocabModule) {
-            const matchVocabName = vocabModule.resource && vocabModule.resource.match(/(\w+)\.nq$/)
+          if (vocabModule && vocabModule.resource) {
+            const matchVocabName = vocabModule.resource.match(/(\w+)\.nq$/)
             if (matchVocabName) {
               return 'vocab-' + matchVocabName[1]
             }
